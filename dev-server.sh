@@ -34,6 +34,8 @@ done
 PHP="${PHP_BIN:-}"
 if [ -z "$PHP" ]; then
     for candidate in php74 php7.4 "${LOCALAPPDATA:-/nonexistent}/Programs/PHP/7.4/php.exe"; do
+        # Under WSL, a Windows PHP found on the Windows PATH (/mnt/...) can't serve this Linux folder: skip it
+        case "$(command -v "$candidate" 2>/dev/null)" in /mnt/*) [ -n "${WSL_DISTRO_NAME:-}" ] && continue ;; esac
         if command -v "$candidate" >/dev/null 2>&1 || [ -x "$candidate" ]; then PHP="$candidate"; break; fi
     done
 fi
