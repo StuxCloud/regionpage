@@ -16,6 +16,9 @@ jobs:
         with:
           node-version: "24"
 
+      - name: Check the sitemap and robots.txt
+        run: bash tests/sitemap.sh
+
       - name: Validate HTML
         run: npx --yes html-validate@8 index.html
 

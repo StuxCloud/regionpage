@@ -1,0 +1,4 @@
+# Keep shell scripts LF and batch files CRLF in every checkout, so dev-server.sh and commit.sh also run
+# from a Windows checkout under WSL or Linux
+*.sh text eol=lf
+*.bat text eol=crlf
